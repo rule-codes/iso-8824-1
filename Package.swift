@@ -16,20 +16,23 @@ let package = Package(
         .library(name: "ISO 8824-1 Test Support", targets: ["ISO 8824-1 Test Support"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso-8824", branch: "main")
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8824", branch: "main"),
     ],
     targets: [
         .target(
             name: "ISO 8824-1",
             dependencies: [
-                .product(name: "ISO 8824", package: "iso-8824")
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO 8824", package: "iso-8824"),
             ]
         ),
         .target(
             name: "ISO 8824-1 Test Support",
             dependencies: [
-                .target(name: "ISO 8824-1"),
-                .product(name: "ISO 8824 Test Support", package: "iso-8824"),
+                .target(name: "ISO 8824-1")
             ],
             path: "Tests/Support"
         ),
