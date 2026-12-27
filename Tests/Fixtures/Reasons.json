@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.BMPString.swift init precondition",
+    "digest": "81afeca28a07138f-489e1bbc89873151",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral asks for init(stringLiteral:), which can neither throw nor return nil. The caller writes a literal within the Basic Multilingual Plane; one with a surrogate pair stops here. init(contentBytes:) takes any bytes.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.IA5String.swift init precondition",
+    "digest": "11db0489e802bbb4-f9bddd479c9d5be1",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral asks for init(stringLiteral:), which can neither throw nor return nil. The caller writes a literal of characters below 128; any other stops here. init(_:) throws for the same text.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Bytes.Index.swift advanced arithmetic",
+    "digest": "d2295c3d0cd10b88-e61eaa8f2f5c4502",
+    "claim": "precondition",
+    "reason": "Strideable asks for advanced(by:), which can neither throw nor return nil. The caller moves by a distance whose result Int holds, as for Int.advanced(by:); no index of a collection lies further than its few bytes.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Bytes.Index.swift distance arithmetic",
+    "digest": "521540f368b41ecc-bef259b1d88a45b0",
+    "claim": "precondition",
+    "reason": "Strideable asks for distance(to:), which can neither throw nor return nil. The caller gives two indices whose distance Int holds, as for Int.distance(to:); two indices of one collection are at most its few bytes apart.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Representable.swift withBigEndianIntegerBytes unseen",
+    "digest": "9ab7c0684997b58a-e01e58fb3b215333",
+    "claim": "safe",
+    "reason": "withTemporaryAllocation(of:capacity:) takes every capacity from 0 up. The capacity is bytes.count, the distance from startIndex to endIndex of Integer.Bytes, which is neededBytes: the used bits of the integer rounded up to bytes, so 0 or more.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Representable.swift withBigEndianIntegerBytes precondition",
+    "digest": "d41c6e692af90d59-e01e58fb3b215333",
+    "claim": "safe",
+    "reason": "The span has room for bytes.count bytes, and the loop over the same bytes appends one per pass, so exactly that many: Integer.Bytes runs from startIndex to endIndex, both fixed by its stored integer.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.ObjectIdentifier.swift init precondition",
+    "digest": "0d9b2bb167f7dadc-cf79f6e3e197f280",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral asks for init(stringLiteral:), which can neither throw nor return nil. The caller writes a literal that init(dotRepresentation:) accepts; any other stops here. init(dotRepresentation:) throws for the same text.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.ObjectIdentifier.swift init precondition",
+    "digest": "c21cf407252abb09-85bb26e4ce0063fd",
+    "claim": "precondition",
+    "reason": "ExpressibleByArrayLiteral asks for init(arrayLiteral:), which can neither throw nor return nil. The caller writes at least two arcs with a valid leading pair; anything else stops here. init(elements:) throws for the same arcs.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.PrintableString.swift init precondition",
+    "digest": "c7ada6a935a6195b-105a21e7e21fe275",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral asks for init(stringLiteral:), which can neither throw nor return nil. The caller writes a literal of the characters that _isValid(_:) lists; any other stops here. init(_:) throws for the same text.",
+    "writer": 9895
+  },
+  {
+    "place": "Sources/ISO 8824-1/ISO.8824.1.VisibleString.swift init precondition",
+    "digest": "d4ae99b4d9ad7310-0b0289ee4290b259",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral asks for init(stringLiteral:), which can neither throw nor return nil. The caller writes a literal of characters 32 to 126; any other stops here. init(_:) throws for the same text.",
+    "writer": 9895
+  }
+]

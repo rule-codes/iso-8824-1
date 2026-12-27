@@ -48,16 +48,11 @@ extension ISO.`8824`.`1`.ObjectIdentifier {
 
     @inlinable
     package func _forEachComponent(_ body: (UInt) -> Void) {
-        var content = bytes
-
+        var subcomponent: UInt = 0
         var isFirst = true
-        while content.count > 0 {
-            let subcomponent: UInt
-            do throws(ISO.`8824`.`1`.Error) {
-                subcomponent = try content.readUIntUsing8BitBytesASN1Discipline()
-            } catch {
-                preconditionFailure()
-            }
+        for byte in self.bytes {
+            subcomponent = subcomponent << 7 | UInt(byte & 0x7F)
+            guard byte & 0x80 == 0 else { continue }
             if isFirst {
                 isFirst = false
                 let (first, second) =
@@ -69,8 +64,8 @@ extension ISO.`8824`.`1`.ObjectIdentifier {
             } else {
                 body(subcomponent)
             }
+            subcomponent = 0
         }
-        precondition(!isFirst)
     }
 
     @inlinable
@@ -88,7 +83,7 @@ extension ISO.`8824`.`1`.ObjectIdentifier {
     @inlinable
     public init(elements: some Swift::Collection<UInt>) throws(ISO.`8824`.`1`.Error) {
         var iterator = elements.makeIterator()
-        try self.init(_components: &iterator, capacity: 2 * elements.count)
+        try self.init(_components: &iterator, capacity: 2 * min(elements.count, 1_048_576))
     }
 
     @inlinable
@@ -187,45 +182,27 @@ extension ArraySlice where Element == UInt8 {
     @inlinable
     public mutating func readUIntUsing8BitBytesASN1Discipline() throws(ISO.`8824`.`1`.Error) -> UInt {
 
-        guard let subidentifierEndIndex = self.firstIndex(where: { $0 & 0x80 == 0x00 }) else {
-            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "Invalid encoding for OID subidentifier")
-        }
-
-        let oidSlice = self[self.startIndex...subidentifierEndIndex]
-
-        guard let firstByte = oidSlice.first, firstByte != 0x80 else {
-
+        guard self.first != 0x80 else {
             throw ISO.`8824`.`1`.Error.invalidASN1Object(
                 reason: "OID subidentifier encoded with leading 0 byte"
             )
         }
 
-        self = self[self.index(after: subidentifierEndIndex)...]
-
-        return try UInt(sevenBitBigEndianBytes: oidSlice)
-    }
-}
-
-extension UInt {
-
-    @inlinable
-    public init<Bytes: Swift::Collection>(sevenBitBigEndianBytes bytes: Bytes) throws(ISO.`8824`.`1`.Error)
-    where Bytes.Element == UInt8 {
-
-        guard ((bytes.count * 7) + 7) / 8 <= MemoryLayout<UInt>.size else {
-            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "Unable to store OID subidentifier")
+        var value: UInt = 0
+        var count = 0
+        for byte in self {
+            guard value.leadingZeroBitCount >= 8 else {
+                throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "Unable to store OID subidentifier")
+            }
+            value = value << 7 | UInt(byte & 0x7F)
+            count += 1
+            if byte & 0x80 == 0 {
+                self = self.dropFirst(count)
+                return value
+            }
         }
 
-        self = 0
-
-        var shift = (bytes.count &* 7) &- 7
-
-        var index = bytes.startIndex
-        while shift >= 0 {
-            self |= UInt(bytes[index] & 0x7F) << shift
-            bytes.formIndex(after: &index)
-            shift &-= 7
-        }
+        throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "Invalid encoding for OID subidentifier")
     }
 }
 
@@ -244,7 +221,7 @@ extension Array where Element == UInt8 {
         }
 
         for byteNumber in (1..<bytesToWrite).reversed() {
-            let shift = byteNumber * 7
+            let shift = byteNumber &* 7
             let byte = UInt8((identifier >> shift) & 0x7f) | 0x80
             self.append(byte)
         }

@@ -72,11 +72,8 @@ extension ArraySlice where Element == UInt8 {
                 let exponent = Int(fractionalSecondsAsString[fractionalSecondsAsString.index(after: exponentIndex)...])
             {
                 let digits = fractionalSecondsAsString[..<exponentIndex].filter { $0 != "." }
-                fractionalSecondsAsString = "0." + String(repeating: "0", count: -exponent - 1) + digits
+                fractionalSecondsAsString = "0." + String(repeating: "0", count: Swift::max(0, -1 - exponent)) + digits
             }
-
-            assert(fractionalSecondsAsString.starts(with: "0."))
-            assert(fractionalSecondsAsString.last != "0")
 
             self.append(contentsOf: fractionalSecondsAsString.utf8.dropFirst(2))
         }
@@ -94,22 +91,15 @@ extension Double {
             return
         }
 
-        guard rawFractionalSeconds.allSatisfy({ $0 >= UInt8(ascii: "0") && $0 <= UInt8(ascii: "9") }) else {
-            throw ISO.`8824`.`1`.Error.invalidASN1Object(
-                reason: "Invalid raw fractional seconds"
-            )
-        }
-
         if rawFractionalSeconds.last == UInt8(ascii: "0") {
             throw ISO.`8824`.`1`.Error.invalidASN1Object(
                 reason: "Trailing zeros in raw fractional seconds"
             )
         }
 
-        let rawFractionalSecondsAsString = String(decoding: rawFractionalSeconds, as: UTF8.self)
-        let fractionalSecondsAsString = "0.\(rawFractionalSecondsAsString)"
-
-        guard let fractionalSeconds = Double(fractionalSecondsAsString) else {
+        guard rawFractionalSeconds.allSatisfy({ $0 >= UInt8(ascii: "0") && $0 <= UInt8(ascii: "9") }),
+            let fractionalSeconds = Double("0.\(String(decoding: rawFractionalSeconds, as: UTF8.self))")
+        else {
             throw ISO.`8824`.`1`.Error.invalidASN1Object(
                 reason: "Invalid raw fractional seconds"
             )

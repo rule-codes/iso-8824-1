@@ -31,6 +31,12 @@ extension `Time Boundary Tests` {
             #expect(throws: ISO.`8824`.`1`.Error.self) { try generalized(2023, 2, 29) }
         }
 
+        @Test(arguments: zip(1...12, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]))
+        func `each month has its own last day`(_ month: Int, _ days: Int) throws {
+            #expect(try generalized(2023, month, days).day == days)
+            #expect(throws: ISO.`8824`.`1`.Error.self) { try generalized(2023, month, days + 1) }
+        }
+
         @Test
         func `components take any integer type`() throws {
             let utc = try ISO.`8824`.`1`.UTCTime(

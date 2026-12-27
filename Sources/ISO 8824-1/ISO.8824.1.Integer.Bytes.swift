@@ -28,9 +28,8 @@ extension ISO.`8824`.`1`.Integer.Bytes: RandomAccessCollection {
     @inlinable
     public subscript(index: Index) -> UInt8 {
 
-        let shifted = Integer.Magnitude(truncatingIfNeeded: self.integer) >> index._shift
-        let masked = shifted & 0xFF
-        return UInt8(masked)
+        let (shift, overflow) = (index._byteNumber &- 1).multipliedReportingOverflow(by: 8)
+        return overflow ? 0 : UInt8(truncatingIfNeeded: Integer.Magnitude(truncatingIfNeeded: self.integer) >> shift)
     }
 }
 

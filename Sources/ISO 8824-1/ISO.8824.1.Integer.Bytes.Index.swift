@@ -10,14 +10,6 @@ extension ISO.`8824`.`1`.Integer.Bytes {
     }
 }
 
-extension ISO.`8824`.`1`.Integer.Bytes.Index {
-    @inlinable
-    package var _shift: Integer {
-
-        return Integer((self._byteNumber - 1) * 8)
-    }
-}
-
 extension ISO.`8824`.`1`.Integer.Bytes.Index: Hashable {}
 
 extension ISO.`8824`.`1`.Integer.Bytes.Index: Sendable {}

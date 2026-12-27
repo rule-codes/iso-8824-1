@@ -303,5 +303,9 @@ extension `ISO.8824.1.GeneralizedTime Tests`.Test {
         #expect(Array(long.rawFractionalSeconds) == Array("10000000000000001".utf8))
         #expect(short != long)
         #expect(short < long)
+        let between = try time("100000000000000001")
+        #expect(between.fractionalSeconds == long.fractionalSeconds)
+        #expect(between < long)
+        #expect(!(long < between))
     }
 }

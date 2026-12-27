@@ -26,9 +26,10 @@ extension ISO.`8824`.`1`.ObjectIdentifier.Dotted: IteratorProtocol {
         var digits = 0
         while let byte = rest.first, byte != UInt8(ascii: ".") {
             rest = rest.dropFirst()
-            guard byte >= UInt8(ascii: "0"), byte <= UInt8(ascii: "9") else { return fail() }
+            let digit = byte &- UInt8(ascii: "0")
+            guard digit <= 9 else { return fail() }
             let (scaled, overflow) = value.multipliedReportingOverflow(by: 10)
-            let (sum, carry) = scaled.addingReportingOverflow(UInt(byte - UInt8(ascii: "0")))
+            let (sum, carry) = scaled.addingReportingOverflow(UInt(digit))
             guard !overflow, !carry else { return fail() }
             value = sum
             digits += 1

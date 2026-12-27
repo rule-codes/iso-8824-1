@@ -151,16 +151,6 @@ extension ISO.`8824`.`1`.GeneralizedTime {
                 reason: "Invalid fractional seconds for GeneralizedTime \(self._fractionalSeconds)"
             )
         }
-
-        let convertedFractionalSeconds: Double?
-        do throws(ISO.`8824`.`1`.Error) {
-            convertedFractionalSeconds = try Double(
-                fromRawFractionalSeconds: self._rawFractionalSeconds
-            )
-        } catch {
-            convertedFractionalSeconds = nil
-        }
-        assert(convertedFractionalSeconds == self._fractionalSeconds)
     }
 }
 

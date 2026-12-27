@@ -2,11 +2,7 @@ extension ISO.`8824`.`1` {
 
     public struct UTF8String {
 
-        public var bytes: ArraySlice<UInt8> {
-            didSet {
-                precondition(Self._isValid(self.bytes))
-            }
-        }
+        public let bytes: ArraySlice<UInt8>
 
         @inlinable
         public init(contentBytes: ArraySlice<UInt8>) throws(ISO.`8824`.`1`.Error) {

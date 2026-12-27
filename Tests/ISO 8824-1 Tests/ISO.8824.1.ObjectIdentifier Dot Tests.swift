@@ -58,8 +58,8 @@ extension `ISO.8824.1.ObjectIdentifier Dot Tests` {
 extension `ISO.8824.1.ObjectIdentifier Dot Tests` {
     @Suite
     struct `Object identifier arcs and encoded form` {
-        @Test(arguments: ["1", "2", "1.a", "1.2a"])
-        func `fewer than two arcs or a non-digit arc is refused`(_ text: String) {
+        @Test(arguments: ["1", "2", "1.a", "1.2a", "1.2/", "1.2.18446744073709551616", "1.2.99999999999999999999"])
+        func `fewer than two arcs, a non-digit arc or one too large for UInt is refused`(_ text: String) {
             #expect(throws: ISO.`8824`.`1`.Error.self) {
                 try ISO.`8824`.`1`.ObjectIdentifier(dotRepresentation: text)
             }
@@ -74,6 +74,35 @@ extension `ISO.8824.1.ObjectIdentifier Dot Tests` {
         func `empty content, a leading zero byte, an open subidentifier or one too large for UInt is refused`(_ bytes: [UInt8]) {
             #expect(throws: ISO.`8824`.`1`.Error.self) {
                 try ISO.`8824`.`1`.ObjectIdentifier(encodedForm: bytes[...])
+            }
+        }
+
+        static let encoded: [(arcs: [UInt], bytes: [UInt8])] = [
+            ([2, UInt.max - 80], [0x81, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F]),
+            ([1, 2, 1 << 63], [0x2A, 0x81, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x00]),
+            ([1, 2, (1 << 63) - 1, 3], [0x2A, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F, 0x03]),
+            ([1, 2, 0, 127, 128], [0x2A, 0x00, 0x7F, 0x81, 0x00]),
+            ([0, 0], [0x00]),
+        ]
+
+        @Test(arguments: encoded)
+        func `every arc that UInt holds is written and printed`(_ arcs: [UInt], _ bytes: [UInt8]) throws {
+            let identifier = try ISO.`8824`.`1`.ObjectIdentifier(elements: arcs)
+            #expect(Array(identifier.bytes) == bytes)
+            #expect(identifier.oidComponents == arcs)
+            #expect(identifier.description == arcs.map(String.init).joined(separator: "."))
+        }
+
+        @Test
+        func `an identifier longer than any guess of its size keeps every arc`() throws {
+            let arcs = [1, 2] + Array(repeating: UInt.max, count: 100)
+            #expect(try ISO.`8824`.`1`.ObjectIdentifier(elements: arcs).oidComponents == arcs)
+        }
+
+        @Test
+        func `a collection of any length is refused for its leading arc`() {
+            #expect(throws: ISO.`8824`.`1`.Error.self) {
+                try ISO.`8824`.`1`.ObjectIdentifier(elements: repeatElement(3, count: .max))
             }
         }
 
