@@ -8,6 +8,10 @@ extension String {
         self = String(decoding: printableString.bytes, as: UTF8.self)
     }
 
+    public init(_ numericString: ISO.`8824`.`1`.NumericString) {
+        self = String(decoding: numericString.bytes, as: UTF8.self)
+    }
+
     public init(_ visibleString: ISO.`8824`.`1`.VisibleString) {
         self = String(decoding: visibleString.bytes, as: UTF8.self)
     }

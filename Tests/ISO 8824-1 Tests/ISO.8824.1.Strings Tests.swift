@@ -260,3 +260,25 @@ extension `ISO.8824.1.IA5String Tests`.Test {
         }
     }
 }
+
+enum `ISO.8824.1.NumericString Tests` {}
+
+extension `ISO.8824.1.NumericString Tests` {
+    @Suite
+    struct Test {}
+}
+
+extension `ISO.8824.1.NumericString Tests`.Test {
+    @Test
+    func `holds digits and spaces`() throws {
+        let string = try ISO.`8824`.`1`.NumericString("0123 456789")
+        #expect(String(string) == "0123 456789")
+    }
+
+    @Test(arguments: ["a", "+31", "1-2", "1.0"])
+    func `rejects any other character`(_ text: String) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
+            try ISO.`8824`.`1`.NumericString(text)
+        }
+    }
+}
