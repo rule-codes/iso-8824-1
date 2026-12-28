@@ -1,5 +1,7 @@
 # iso-8824-1
 
+An independent implementation of ISO 8824-1. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need ASN.1 values as ISO/IEC 8824-1 defines them, valid by construction and not tied to an encoding.
 
 Class: standard.
@@ -11,6 +13,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/iso-8824-1", branch: "main")`
 - `.product(name: "ISO 8824-1", package: "iso-8824-1")`
 - `.product(name: "ISO 8824-1 Test Support", package: "iso-8824-1")`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -44,6 +50,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.8824.1.Integer.Bytes.Index.Stride` (typealias)
 - `ISO.8824.1.Integer.Representable` (protocol)
 - `ISO.8824.1.Null` (struct)
+- `ISO.8824.1.NumericString` (struct)
 - `ISO.8824.1.ObjectIdentifier` (struct)
 - `ISO.8824.1.ObjectIdentifier.NameAttributes` (enum)
 - `ISO.8824.1.ObjectIdentifier.OCSP` (enum)
