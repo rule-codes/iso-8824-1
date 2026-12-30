@@ -28,13 +28,6 @@
     "writer": 9895
   },
   {
-    "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Representable.swift withBigEndianIntegerBytes unseen",
-    "digest": "9ab7c0684997b58a-e01e58fb3b215333",
-    "claim": "safe",
-    "reason": "withTemporaryAllocation(of:capacity:) takes every capacity from 0 up. The capacity is bytes.count, the distance from startIndex to endIndex of Integer.Bytes, which is neededBytes: the used bits of the integer rounded up to bytes, so 0 or more.",
-    "writer": 9895
-  },
-  {
     "place": "Sources/ISO 8824-1/ISO.8824.1.Integer.Representable.swift withBigEndianIntegerBytes precondition",
     "digest": "d41c6e692af90d59-e01e58fb3b215333",
     "claim": "safe",
