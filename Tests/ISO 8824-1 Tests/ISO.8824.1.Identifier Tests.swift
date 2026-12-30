@@ -12,6 +12,7 @@ struct `ISO.8824.1.Identifier Tests` {
             (type(of: ISO.`8824`.`1`.Null()).defaultIdentifier, 5),
             (ISO.`8824`.`1`.ObjectIdentifier.defaultIdentifier, 6),
             (ISO.`8824`.`1`.UTF8String.defaultIdentifier, 12),
+            (ISO.`8824`.`1`.NumericString.defaultIdentifier, 18),
             (ISO.`8824`.`1`.PrintableString.defaultIdentifier, 19),
             (ISO.`8824`.`1`.TeletexString.defaultIdentifier, 20),
             (ISO.`8824`.`1`.IA5String.defaultIdentifier, 22),
@@ -29,7 +30,7 @@ struct `ISO.8824.1.Identifier Tests` {
     @Test
     func `the identifiers without a type of their own have the tag numbers of X.680`() {
         let numbers: [(ISO.`8824`.`1`.Identifier, UInt)] = [
-            (.boolean, 1), (.enumerated, 10), (.sequence, 16), (.set, 17), (.numericString, 18),
+            (.boolean, 1), (.enumerated, 10), (.sequence, 16), (.set, 17),
             (.videotexString, 21), (.graphicString, 25), (.generalString, 27),
         ]
         for (identifier, number) in numbers {
