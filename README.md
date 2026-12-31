@@ -6,7 +6,9 @@ Use this package when you need ASN.1 values as ISO/IEC 8824-1 defines them, vali
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
+
+Only this package's own tests cover it: no public test program and no public test data does.
 
 ## Install
 
