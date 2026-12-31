@@ -17,7 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8824", branch: "main"),
     ],
     targets: [
@@ -25,7 +25,7 @@ let package = Package(
             name: "ISO 8824-1",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO", package: "iso-publications"),
                 .product(name: "ISO 8824", package: "iso-8824"),
             ]
         ),
