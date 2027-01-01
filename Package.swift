@@ -19,6 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8824", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -41,6 +42,7 @@ let package = Package(
             dependencies: [
                 .target(name: "ISO 8824-1"),
                 .target(name: "ISO 8824-1 Test Support"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/ISO 8824-1 Tests"
         ),

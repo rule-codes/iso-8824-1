@@ -1,4 +1,5 @@
 import ISO_8824_1
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -23,7 +24,7 @@ struct `ISO.8824.1.Integer.Bytes Tests` {
         #expect(Array(ISO.`8824`.`1`.Integer.Bytes(0x01_02_03_04_05_06_07_08 as UInt64)) == [1, 2, 3, 4, 5, 6, 7, 8])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `an index moves as far as Int counts, and one step more traps`() async {
         let end = ISO.`8824`.`1`.Integer.Bytes(0).endIndex
         let far = end.advanced(by: -.max)

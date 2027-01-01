@@ -1,4 +1,5 @@
 import ISO_8824_1
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Literal Trap Tests` {}
@@ -6,7 +7,7 @@ enum `Literal Trap Tests` {}
 extension `Literal Trap Tests` {
     @Suite
     struct `Invalid literals trap` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an invalid object identifier literal traps`() async {
             await #expect(processExitsWith: .failure) {
                 let identifier: ISO.`8824`.`1`.ObjectIdentifier = "1"
@@ -18,7 +19,7 @@ extension `Literal Trap Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an invalid string literal traps`() async {
             await #expect(processExitsWith: .failure) {
                 let string: ISO.`8824`.`1`.PrintableString = "*"
@@ -34,7 +35,7 @@ extension `Literal Trap Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a BMP string literal outside the Basic Multilingual Plane traps`() async {
             await #expect(processExitsWith: .failure) {
                 let string: ISO.`8824`.`1`.BMPString = "😀"
